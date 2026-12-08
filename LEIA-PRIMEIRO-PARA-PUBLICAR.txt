@@ -1,0 +1,49 @@
+MACALORANT V3.3 - CORRECAO DEFINITIVA DOS ARQUIVOS FALTANTES
+===============================================================
+CAUSA DO ERRO ATUAL
+O GitHub nao possui netlify/functions/api.mjs. Sem essa API real, o login nao funciona.
+O erro anterior foi a falta de scripts/build.mjs. Ambos estao NESTE ZIP, junto com a migracao e o site todo.
+
+JEITO MAIS SEGURO (RECOMENDADO): GITHUB DESKTOP
+1. Baixe e EXTRAIA este ZIP no computador (aprox. 0,4 MB compactado).
+2. Abra o GitHub Desktop e abra/clona o repositorio SDESGIN/df (branch main).
+3. Copie TODO o conteudo extraido para a pasta local do repositorio, aceitando substituir arquivos COM MESMO NOME.
+   ATENCAO: os arquivos ficam na RAIZ do repositorio, sem criar pasta extra.
+4. Confirme que existem os caminhos EXATOS abaixo:
+     index.html
+     package.json
+     netlify.toml
+     scripts/build.mjs
+     netlify/functions/api.mjs
+     netlify/database/migrations/20261208000100_initial.sql
+     assets/brand-mark.webp
+     tutorial.js
+5. No GitHub Desktop: Commit to main -> Push origin. 
+6. No Netlify -> Deploys, confira o novo deploy e teste /api/health.
+
+ALTERNATIVA PELO SITE DO GITHUB
+- Abra https://github.com/SDESGIN/df e a branch main.
+- Add file -> Upload files: arraste TODOS os arquivos e subpastas extraidos.
+- Confirme a lista de arquivos ANTES de dar Commit changes.
+- Se o navegador nao conseguir subir as pastas com os caminhos corretos, use GitHub Desktop.
+- NAO envie o ZIP como um unico arquivo para dentro do repositorio; precisa EXTRAIR primeiro.
+
+VARIAVEIS DO NETLIFY
+MACALORANT_ADMIN_USER = seu usuario
+MACALORANT_ADMIN_PASSWORD = senha forte e exclusiva com 12+ caracteres
+NAO adicione essas senhas em arquivos publicos nem reutilize 4423.
+
+CONFIGURACAO (ja esta no netlify.toml)
+Build command: npm run build
+Publish directory: dist
+Functions directory: netlify/functions
+Base directory: vazio (raiz)
+
+DEPOIS QUE PUBLICAR
+1. Abra https://SEU-DOMINIO.netlify.app/api/health
+2. Esperado: {"ok":true,"database":"connected"}. Se nao aparecer, veja logs das Functions/Database.
+3. Teste cadastro, login, passe e lobby usando duas contas, em navegadores diferentes.
+
+IMPORTANTE: Codigo e build foram verificados localmente. Este pacote NAO comprova que o banco/servidor real do seu Netlify ja funcionam.
+Nao apague banco de dados, nem mude de projeto, nem altere variables por causa do erro "Faltando api.mjs".
+Este pacote e uma copia completa da V3.3 com o build reforcado; nao substitui outras versoes anteriores com dados diferentes.
