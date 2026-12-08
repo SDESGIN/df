@@ -1,0 +1,16 @@
+{
+  "name": "macalorant-arena",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Macalorant - arena da comunidade e tutorial interativo",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check tutorial.js && node --check netlify/functions/api.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4"
+  },
+  "engines": {"node": ">=20"}
+}
